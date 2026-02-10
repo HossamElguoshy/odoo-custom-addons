@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <menuitem
+            id="to_do_management_root_menu"
+            name="ToDO Management"
+
+        />
+        <menuitem
+            id="to_do_menu"
+            name="To_Do"
+            parent="to_do_management_root_menu"
+        />
+
+        <menuitem
+            id="all_tags_menu"
+            name="All Tags"
+            parent="to_do_menu"
+            action="todo_task_action"
+
+        />
+
+
+</odoo>

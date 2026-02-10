@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+
+          <record id="invoice_form_inherit_custom_report" model="ir.ui.view">
+            <field name="name">account.move.form.custom.report</field>
+            <field name="model">account.move</field>
+            <field name="inherit_id" ref="account.view_move_form"/>
+            <field name="arch" type="xml">
+
+               <xpath expr="//header" position="inside">
+                <button
+                    name='%(action_invoice_custom_report)d'
+                    string="Print Custom Invoice"
+                    type="action"
+                    class="btn-primary"/>
+                </xpath>
+                <xpath expr="//group[@id='header_left_group']//field[@name='partner_id']/parent::div" position="after">
+                    <div class="o_col"
+                         invisible="move_type not in ('out_invoice','out_refund','out_receipt','in_invoice','in_refund','in_receipt')">
+                        <label for="product_count" string="Products"/>
+                        <field name="product_count"  nolabel="1"
+                           decoration-muted="product_count == 0"
+                           decoration-info="product_count &gt; 0 and product_count &lt;= 5"
+                           decoration-success="product_count &gt; 5"/>
+                    </div>
+                </xpath>
+
+
+            </field>
+          </record>
+
+
+<!--        <record id="corn_invoice_due_date" model="ir.cron">-->
+<!--        <field name="name">cron invoice due date after 7 days  </field>-->
+<!--        <field name="model_id" ref="account.model_account.move"/>-->
+<!--        <field name="state">code</field>-->
+<!--        <field name="code">model.corn_invoice_due_date()</field>-->
+<!--        <field name="interval_number">1</field>-->
+<!--        <field name="interval_type">days</field>-->
+<!--        <field name="numbercall">-1</field>-->
+<!--        <field name="active" eval="True"/>-->
+
+<!--    </record>-->
+
+
+
+
+
+
+
+
+    </data>
+</odoo>

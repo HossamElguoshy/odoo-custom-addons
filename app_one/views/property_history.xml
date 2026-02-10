@@ -1,0 +1,63 @@
+<!--<from odoo.addons.account.models.account_journal_dashboard import group_by_journal<?xml version="1.0" encoding="utf-8"?>-->
+<odoo>
+    <record  id ="history_view_tree" model="ir.ui.view">
+        <field name="name">property history Tree </field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml" >
+            <tree create="0" edit="0" delete="0" >
+                <field name="user_id"/>
+                <field name="property_id"/>
+                <field name="old_state"/>
+                <field name="new_state"/>
+                <field name="reason"/>
+
+            </tree>
+        </field>
+
+    </record>
+     <record  id ="history_view_form" model="ir.ui.view">
+        <field name="name">property history form </field>
+        <field name="model">property.history</field>
+        <field name="arch" type="xml" >
+            <form create="0" edit="0" delete="0" >
+               <sheet>
+
+                          <group>
+                               <group >
+                                    <field name="user_id"/>
+                                    <field name="property_id"/>
+                                </group>
+                               <group>
+                                    <field name="old_state"/>
+                                    <field name="new_state"/>
+                                    <field name="reason"/>
+                                </group>
+                          </group>
+                    <notebook>
+                       <page name="badrooms">
+                           <field name="line_ids">
+                               <tree>
+">
+                                   <field name="description"/>
+                                   <field name="area"/>
+                               </tree>
+                           </field>
+                       </page>
+                   </notebook>
+
+
+               </sheet>
+            </form>
+        </field>
+
+    </record>
+
+    <record id="history_action" model="ir.actions.act_window">
+        <field name="name">History action</field>
+        <field name="res_model">property.history</field>
+
+    </record>
+
+
+    <menuitem id="history_menu_item" name="history_item" parent="configration_menu" action="history_action" />
+</odoo>

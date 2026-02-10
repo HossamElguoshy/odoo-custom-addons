@@ -1,0 +1,34 @@
+<odoo>
+
+     <record  id ="assign_wizard_view_form" model="ir.ui.view">
+        <field name="name">Assign wizard </field>
+        <field name="model">assign.wizard</field>
+        <field name="arch" type="xml" >
+            <form>
+               <group>
+                    <field name="to_do_id" invisible="1"/>
+                    <field name="task_name"/>
+                    <field name="assign_to" widget="many2many_tags" />
+               </group>
+
+
+                <footer>
+                    <button string="confirm"  type="object" name="assign_to_todo" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+
+    </record>
+
+
+    <record id="assign_wizard_action" model="ir.actions.act_window">
+        <field name="name">assign wizard</field>
+        <field name="res_model">assign.wizard</field>
+        <field name="target">new</field>
+        <field name="view_mode">form</field>
+
+    </record>
+
+
+</odoo>

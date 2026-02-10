@@ -1,0 +1,106 @@
+
+<odoo>
+
+    <record  id="property_report"  model="ir.actions.report">
+        <field name="name">Property Report</field>
+        <field name="model">property</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">app_one.property_report_template</field>
+        <field name="binding_model_id" ref="model_property"/>
+        <field name="binding_type">report</field>
+
+
+
+    </record>
+
+
+
+
+
+    <template id="property_report_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="rec">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <h1 style="text-align:center; color:#C0C0C0;">propert report</h1>
+                            <style>
+                                table {
+                                width:100%;
+
+                                border: 1pt solid #b3adad;
+                                border-collapse:separate;
+                                border-radius:8pt;
+                                padding:5pt"
+                                }
+                                table th{
+                                border: 1pt solid #b3adad;
+                                padding:5px;
+                                background:#f0f0f0;
+                                color:#313030;
+                                text-align:center
+                                }
+                                table td{
+                                border: 1pt solid #b3adad;
+                                padding:5px;
+                                background:#ffffff;
+                                color:#313030;
+                                text-align:center
+                                }
+
+
+
+
+
+
+                            </style>
+                            <table>
+                                <thead>
+                                    <th colspan="4">General Information</th>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Name</td>
+                                        <td><span t-field="rec.name"/></td>
+                                        <td>postcode</td>
+                                        <td><span t-field="rec.postcode"/></td>
+                                    </tr>
+                                </tbody>
+                                <thead>
+                                    <th colspan="4">Addition Information</th>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Owner</td>
+                                        <td><span t-field="rec.owner_id"/></td>
+                                        <td>Bedrooms</td>
+                                        <td><span t-field="rec.bedrooms"/></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <table>
+                                <thead>
+                                    <th>Description</th>
+                                    <th>Area</th>
+                                </thead>
+                                <tbody>
+                                      <t t-foreach="rec.line_ids" t-as="line">
+                                       <tr>
+                                           <td><span t-field="line.description"/></td>
+                                          <td><span t-field="line.area"/></td>
+                                       </tr>
+
+
+                                      </t>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+    </template>
+
+
+</odoo>

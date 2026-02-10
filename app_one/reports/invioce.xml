@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="action_invoice_custom_report" model="ir.actions.report">
+			<field name="name">Custom Invoice Report</field>
+			<field name="model">account.move</field>
+			<field name="report_type">qweb-html</field>
+			<field name="report_name">app_one.invoice_report_template</field>
+			<field name="report_file">app_one.invoice_report_template</field>
+			<field name="print_report_name">
+				'Invoice - %s' % (object.name)
+			</field>
+   		 </record>
+
+
+		<template id="invoice_report_template">
+
+			<t t-call="web.html_container">
+			  <t t-call="web.external_layout">
+				  <t t-foreach="docs" t-as="o">
+
+					   <style>
+							  .page{
+
+							  font-size:12px;
+							  font-family: Arial, sans-serif;
+
+
+							  }
+
+						   .customer-box{
+
+						   width:40%;
+						   border: 1px solid #cfcfcf;
+						   border-radius: 10px;
+						   padding: 20px;
+						   margin-bottom:20px;
+						   background: #f9f9f9;
+
+						   }
+
+						    .customer-box span{
+						    display : block ;
+						    margin-bottom: 10px 0px;
+
+						   }
+						   .table{
+
+						   width:100%;
+
+
+						   padding:20px;
+
+
+
+
+						   }
+						   .table th{
+
+
+						   background:#A9A9A9;
+						   color:#313030;
+						   text-align:center;
+						   padding: 5px;
+
+						   }
+
+						   .table td{
+
+
+						   text-align:center;
+						   color:#313030;
+						   padding: 5px;
+						   background:#ffffff;
+
+
+
+						   }
+						   .total{
+						   width:200px;
+						   height:170px;
+						   background:#f9f9f9;
+
+						   padding:20px;
+
+						   float:right;
+						   margin-right:50px;
+						   border:1px solid  #cfcfcf;
+						   border-radius: 10px;
+
+
+
+						   }
+						   .total div{
+						   margin-bottom:10px;
+
+						   }
+
+						   .total strong{
+
+						   display:inline-block;
+						   width:100px;
+
+						   }
+						   br{background:block;}
+
+						   .head{
+						   display:flex;
+						   justify-content:space-between;
+						   item-algin:center;
+
+						   }
+
+						   .logo{
+						   margin-left: 80px;
+						   margin-bottom: 40px;
+
+
+
+						   }
+						   .info{margin-right:80px}
+
+
+
+
+
+
+						  </style>
+					  <div class="page">
+
+
+
+
+					  <!-- Invoice Header -->
+
+					<div class="head">
+						<div class="logo">
+							<t t-set="company" t-value="o.company_id.sudo()"/>
+							<!-- جلب أي لوجو متاح وتحويله لصيغة string -->
+							<t t-set="logo" t-value="(company.logo or company.logo_medium or company.logo_small).decode('utf-8') if (company.logo or company.logo_medium or company.logo_small) else False"/>
+
+							<t t-if="logo">
+								<img t-att-src="'data:image/%s;base64,%s' % (
+									'png' if logo.startswith('iVBOR') else 'jpeg',
+									logo
+								)"
+								style="max-height:150px; max-width:300px;"/>
+							</t>
+
+							<t t-if="not logo">
+								<span>لا يوجد شعار</span>
+							</t>
+
+						</div>
+						<div class="info">
+							<h2 style="margin:0; color:#A9A9A9;font-size:40px;font-weight:bold;">INVOICE</h2>
+								<p style="margin:0;">
+									<strong>No:</strong>
+									<span t-esc="o.name"/>
+								</p>
+								<p style="margin:0;">
+									<strong>Date:</strong>
+									<span t-esc="o.invoice_date"/>
+								</p>
+
+						</div>
+
+					</div>
+
+
+    <!-- HEADER -->
+<!--					<table style="width:100%; margin-bottom:20px;">-->
+<!--						<tr>-->
+<!--							&lt;!&ndash; LEFT (Logo) &ndash;&gt;-->
+<!--						<td style="width:50%; vertical-align:top;">-->
+<!--							<t t-set="company" t-value="o.company_id.sudo()"/>-->
+<!--							&lt;!&ndash; جلب أي لوجو متاح وتحويله لصيغة string &ndash;&gt;-->
+<!--							<t t-set="logo" t-value="(company.logo or company.logo_medium or company.logo_small).decode('utf-8') if (company.logo or company.logo_medium or company.logo_small) else False"/>-->
+
+<!--							<t t-if="logo">-->
+<!--								<img t-att-src="'data:image/%s;base64,%s' % (-->
+<!--									'png' if logo.startswith('iVBOR') else 'jpeg',-->
+<!--									logo-->
+<!--								)"-->
+<!--								style="max-height:150px; max-width:300px;"/>-->
+<!--							</t>-->
+
+<!--							<t t-if="not logo">-->
+<!--								<span>لا يوجد شعار</span>-->
+<!--							</t>-->
+<!--						</td>-->
+
+<!--							&lt;!&ndash; RIGHT (Invoice Info) &ndash;&gt;-->
+<!--							<td style="width:50%; text-align:right; vertical-align:top;">-->
+<!--								<h2 style="margin:0;">INVOICE</h2>-->
+<!--								<p style="margin:0;">-->
+<!--									<strong>No:</strong>-->
+<!--									<span t-esc="o.name"/>-->
+<!--								</p>-->
+<!--								<p style="margin:0;">-->
+<!--									<strong>Date:</strong>-->
+<!--									<span t-esc="o.invoice_date"/>-->
+<!--								</p>-->
+<!--							</td>-->
+<!--						</tr>-->
+<!--					</table>-->
+
+
+					<div class="customer-box">
+
+						<strong>bill to :</strong><br/>
+						<span t-esc="o.partner_id.name"/><br/>
+						<span t-esc="o.partner_id.street"/><br/>
+						<span t-esc="o.partner_id.city"/><br/>
+
+					</div>
+
+
+
+
+					  <!-- Customer Info -->
+
+
+					  <!-- Lines Table -->
+					  <table class="table">
+						<thead>
+						  <tr>
+							<th>Product</th>
+							<th>Qty</th>
+							<th>Unit Price</th>
+							<th>Tax</th>
+							<th>Subtotal</th>
+						  </tr>
+						</thead>
+
+						<tbody>
+						  <t t-foreach="o.invoice_line_ids" t-as="line">
+							<tr>
+							  <td>
+								<span t-esc="line.product_id.name"/>
+							  </td>
+							  <td>
+								<span t-esc="line.quantity"/>
+							  </td>
+							  <td>
+								<span t-esc="line.price_unit"/>
+							  </td>
+								<td>
+
+									<t t-foreach="line.tax_ids" t-as="tax">
+											<span t-esc="tax.name"/>
+									</t>
+
+							  </td>
+							  <td>
+								<span t-esc="line.price_subtotal"/>
+							  </td>
+							</tr>
+						  </t>
+						</tbody>
+					  </table>
+
+					  <br/>
+
+					  <!-- Totals -->
+					<div class="total">
+						<div>
+							<strong>Untaxed</strong>
+							<span t-esc="o.amount_untaxed"/>
+						</div><br/>
+						<div>
+							<strong>Tax</strong>
+							<span t-esc="o.amount_tax"/>
+						</div><br/>
+						<div style="background:#A9A9A9;padding:5px;">
+							<strong>Total</strong>
+							<span t-esc="o.amount_total"/>
+						</div>
+
+
+
+					</div>
+
+					</div>
+				  </t>
+
+
+
+			  </t>
+			</t>
+
+  </template>
+
+    </data>
+</odoo>

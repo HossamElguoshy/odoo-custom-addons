@@ -1,0 +1,10 @@
+.header_custom table thead > tr > th {
+background-color:#006400 !important;
+color:white !important;
+
+
+}
+.header_custom table thead > tr > th:nth-child(2) {
+width:250px !important;
+
+}

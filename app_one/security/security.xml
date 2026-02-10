@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="property_category" model="ir.module.category">
+            <field name="name">Real Estate</field>
+
+        </record>
+
+        <record id="property_manager_group" model="res.groups">
+            <field name="name">property manager</field>
+            <field name="category_id"  ref="app_one.property_category" />
+        </record>
+        <record id="property_user_group" model="res.groups">
+            <field name="name">property User</field>
+            <field name="category_id"  ref="app_one.property_category" />
+
+        </record>
+
+
+
+        <record id="property_rule_user" model="ir.rule">
+            <field name="name">Property by creator</field>
+            <field name="model_id" ref="app_one.model_property"/>
+
+            <field name="domain_force">['|', ('id', '=', False), ('create_uid', '=', user.id)]</field>
+
+            <field name="groups" eval="[(4, ref('app_one.property_user_group'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+
+        <record id="property_rule_manager" model="ir.rule">
+            <field name="name">Property full access for manager</field>
+            <field name="model_id" ref="app_one.model_property"/>
+
+            <field name="domain_force">[(1, '=', 1)]</field>
+
+            <field name="groups" eval="[(4, ref('app_one.property_manager_group'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+
+
+
+    </data>
+</odoo>
