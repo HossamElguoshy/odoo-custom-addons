@@ -31,9 +31,9 @@ class ModelName(models.Model):
 
         date_need=fields.Date.today() - timedelta(days=7)
 
-        domain = [('move_type', '=', 'invoice_out'),('state','=','posted'),('due_date','<',date_need) ,('payment_type','!=','paid') ]
+        domain = [('move_type', '=', 'out_invoice'),('state','=','posted'),('invoice_date_due','<',date_need) ,('payment_state','!=','paid') ]
 
         invoces=self.search(domain,limit=30)
 
-        invoces.write({'need_followed', True})
+        invoces.write({'need_followed': True})
 

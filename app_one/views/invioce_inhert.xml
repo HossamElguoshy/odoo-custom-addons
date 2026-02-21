@@ -32,17 +32,17 @@
           </record>
 
 
-<!--        <record id="corn_invoice_due_date" model="ir.cron">-->
-<!--        <field name="name">cron invoice due date after 7 days  </field>-->
-<!--        <field name="model_id" ref="account.model_account.move"/>-->
-<!--        <field name="state">code</field>-->
-<!--        <field name="code">model.corn_invoice_due_date()</field>-->
-<!--        <field name="interval_number">1</field>-->
-<!--        <field name="interval_type">days</field>-->
-<!--        <field name="numbercall">-1</field>-->
-<!--        <field name="active" eval="True"/>-->
+        <record id="corn_invoice_due_date" model="ir.cron">
+        <field name="name">cron invoice due date after 7 days  </field>
+        <field name="model_id" ref="app_one.model_account.move"/>
+        <field name="state">code</field>
+        <field name="code">model.corn_invoice_due_date()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
 
-<!--    </record>-->
+    </record>
 
 
 
